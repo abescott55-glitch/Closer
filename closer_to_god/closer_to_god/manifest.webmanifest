@@ -1,0 +1,17 @@
+{
+  "name": "Closer to God",
+  "short_name": "Closer to God",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ee",
+  "theme_color": "#173b32",
+  "description": "A peaceful place to grow in faith, one day at a time.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

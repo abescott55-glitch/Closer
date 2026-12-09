@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="A peaceful place to grow in faith, one day at a time.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Closer to God</title>
+<style>
+:root{--green:#173b32;--green2:#245b4b;--cream:#f7f5ee;--paper:#fffefa;--gold:#d6b66d;--ink:#23332e;--muted:#718079;--line:#e7e9e1;--shadow:0 12px 32px #173b3210}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,textarea,input{font:inherit}button{cursor:pointer}
+.top{background:var(--green);color:#fff;padding:20px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em}.brand-mark{width:38px;height:38px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.top small{color:#d5e2dc}.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(120deg,#173b32,#2d6855);border-radius:25px;color:#fff;padding:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.eyebrow{color:#e3ca8d;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.16em}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}
+.hero p{color:#dce8e1;max-width:510px;margin:0 0 22px}.hero-art{min-height:190px;border-radius:18px;background:linear-gradient(180deg,#ffffff12,#ffffff03),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85') center/cover}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--gold);color:#24372f}.btn.secondary{background:#eaf0eb;color:var(--green)}.btn.ghost{background:transparent;color:inherit;border:1px solid #ffffff55}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.nav button{border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:700}.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.stack{display:grid;gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}h3{font-size:16px;margin:0 0 7px}.muted{color:var(--muted)}.verse{background:#edf2eb;border-radius:15px;padding:20px;color:var(--green);font-family:Georgia,serif;font-size:21px;line-height:1.45}.verse small{display:block;font:700 12px ui-sans-serif,system-ui;color:var(--green2);margin-top:12px}
+.progress{height:9px;background:#e8ece6;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#4c9877;border-radius:20px;transition:width .2s}
+.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--green);width:18px;height:18px;margin-top:3px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink);outline-color:var(--green2)}textarea{min-height:120px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.entry{padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry time{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#edf2eb;color:var(--green2);font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px}
+.plan-item{border:1px solid var(--line);padding:14px;border-radius:13px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0}
+.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:25px}.hero-art{min-height:145px}.grid{grid-template-columns:1fr}.wrap{padding:18px 14px 45px}.top{padding:16px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark">✝</span><span>CLOSER TO GOD</span></div>
+  <small id="today"></small>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">Your daily faith journey</div><h1>Make room for what matters most.</h1><p>A peaceful place to pray, explore the Bible, reflect, and grow closer to God — one day at a time.</p><button class="btn" onclick="showTab('prayer')">Take a moment to pray ↗</button></div>
+    <div class="hero-art" role="img" aria-label="Sunrise over a peaceful landscape"></div>
+  </section>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-tab="home" onclick="showTab('home')">Home</button>
+    <button data-tab="bible" onclick="showTab('bible')">Bible</button>
+    <button data-tab="prayer" onclick="showTab('prayer')">Prayer</button>
+    <button data-tab="journal" onclick="showTab('journal')">Journal</button>
+    <button data-tab="plans" onclick="showTab('plans')">Reading plans</button>
+  </nav>
+
+  <section id="home" class="tab">
+    <div class="grid">
+      <div class="stack">
+        <article class="card">
+          <div class="eyebrow">A moment in scripture</div><h2>Verse of the day</h2>
+          <div class="verse" id="dailyVerse"></div>
+          <p class="muted" style="margin-bottom:0">Take a breath and consider what these words mean in your life today.</p>
+        </article>
+        <article class="card"><h2>Today's reflection</h2><p id="reflectionPrompt">Where did you notice kindness, hope, or grace today?</p><button class="btn secondary" onclick="showTab('journal')">Write in my journal</button></article>
+      </div>
+      <div class="card">
+        <h2>Your daily steps</h2><p class="muted">Small, meaningful habits can help you make space for faith.</p>
+        <div style="display:flex;justify-content:space-between;margin:16px 0 8px"><strong id="progressLabel">0 of 4 complete</strong><span class="pill" id="progressPct">0%</span></div>
+        <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+        <div id="tasks"></div>
+        <p class="notice">Your checklist resets each new day. Your saved writing stays on this device.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bible" class="tab hidden">
+    <div class="grid">
+      <article class="card"><div class="eyebrow">Read and reflect</div><h2>Start with the Bible</h2><p>Choose a passage, read it in your Bible, and think about what it reveals about God.</p>
+        <div class="plan-item"><div><strong>Psalm 23</strong><div class="muted">God's care and guidance</div></div><span class="pill">5 min</span></div>
+        <div class="plan-item"><div><strong>Matthew 5:1–12</strong><div class="muted">The Beatitudes</div></div><span class="pill">8 min</span></div>
+        <div class="plan-item"><div><strong>Luke 15:11–32</strong><div class="muted">The parable of the lost son</div></div><span class="pill">10 min</span></div>
+        <p class="notice">This starter app provides passage references, not a complete Bible translation. Read the passages in a Bible you trust.</p>
+      </article>
+      <article class="card"><h2>Reflect on what you read</h2><label for="bibleNote" class="muted">What stood out? What question do you have?</label><textarea id="bibleNote" placeholder="Today I noticed..."></textarea><div class="actions"><button class="btn" onclick="saveNote('bibleNote','Bible reflection')">Save reflection</button></div></article>
+    </div>
+  </section>
+
+  <section id="prayer" class="tab hidden">
+    <div class="grid">
+      <article class="card"><div class="eyebrow">A quiet place to talk with God</div><h2>Your prayer space</h2><p class="muted">You don't need perfect words. You can be honest, thankful, uncertain, or simply quiet.</p><label for="prayerText"><strong>Write your prayer</strong></label><textarea id="prayerText" placeholder="Dear God..."></textarea><div class="actions"><button class="btn" onclick="savePrayer()">Save prayer on this device</button><button class="btn secondary" onclick="document.getElementById('prayerText').value=''">Clear</button></div><p class="notice">Your prayers are private to this browser on this device in this prototype. They are not sent to a server.</p></article>
+      <article class="card"><h2>A simple prayer guide</h2>
+        <div class="entry"><strong>Pause</strong><p class="muted">Take a slow breath and become present.</p></div>
+        <div class="entry"><strong>Give thanks</strong><p class="muted">Name something good, big or small.</p></div>
+        <div class="entry"><strong>Be honest</strong><p class="muted">Share what's on your heart and mind.</p></div>
+        <div class="entry"><strong>Ask and listen</strong><p class="muted">Bring your needs to God, then sit quietly.</p></div>
+      </article>
+    </div>
+    <article class="card" style="margin-top:18px"><h2>Saved prayers</h2><div id="prayerList" class="muted">Your saved prayers will appear here.</div></article>
+  </section>
+
+  <section id="journal" class="tab hidden">
+    <div class="grid">
+      <article class="card"><div class="eyebrow">Notice the good</div><h2>Gratitude journal</h2><label for="journalText">What are you thankful for today?</label><textarea id="journalText" placeholder="Today I'm thankful for..."></textarea><div class="actions"><button class="btn" onclick="saveJournal()">Save journal entry</button></div></article>
+      <article class="card"><h2>Reflection prompts</h2><div class="entry">What gave me hope today?</div><div class="entry">Who could use encouragement from me?</div><div class="entry">What is one thing I want to bring to God?</div><div class="entry">What did I learn about God's character?</div></article>
+    </div>
+    <article class="card" style="margin-top:18px"><h2>My journal entries</h2><div id="journalList" class="muted">Your entries will appear here.</div></article>
+  </section>
+
+  <section id="plans" class="tab hidden">
+    <div class="eyebrow">Build a steady rhythm</div><h2 style="font-size:28px">Reading plans</h2><p class="muted">Begin with a manageable plan. There is no need to rush.</p>
+    <div class="grid">
+      <article class="card"><span class="pill">5 days</span><h2>Getting to know Jesus</h2><div id="planJesus"></div></article>
+      <article class="card"><span class="pill">7 days</span><h2>Finding peace and hope</h2><div id="planPeace"></div></article>
+    </div>
+  </section>
+  <footer>Made to encourage your faith journey. Take it one day at a time.<br><span id="storageStatus">Your personal notes are stored locally in this browser.</span></footer>
+</main>
+<script>
+const verses=[
+ ['“Be still, and know that I am God.”','Psalm 46:10 (KJV)'],
+ ['“The Lord is my shepherd; I shall not want.”','Psalm 23:1 (KJV)'],
+ ['“I can do all things through Christ which strengtheneth me.”','Philippians 4:13 (KJV)'],
+ ['“Let all your things be done with charity.”','1 Corinthians 16:14 (KJV)'],
+ ['“Trust in the Lord with all thine heart.”','Proverbs 3:5 (KJV)'],
+ ['“The Lord is good to all: and his tender mercies are over all his works.”','Psalm 145:9 (KJV)'],
+ ['“Rejoice evermore.”','1 Thessalonians 5:16 (KJV)']
+];
+const tasks=['Spend a few minutes in prayer','Read a Bible passage','Write down three things you are grateful for','Encourage or help someone'];
+const todayKey=new Date().toISOString().slice(0,10);
+const dayIndex=Math.floor(Date.now()/86400000)%verses.length;
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+document.getElementById('dailyVerse').innerHTML=verses[dayIndex][0]+'<small>'+verses[dayIndex][1]+'</small>';
+function get(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function showTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='prayer')renderList('prayerList','prayers');if(name==='journal')renderList('journalList','journal')}
+function renderTasks(){let state=get('tasks-'+todayKey,[]);document.getElementById('tasks').innerHTML=tasks.map((t,i)=>`<label class="task"><input type="checkbox" ${state[i]?'checked':''} onchange="toggleTask(${i},this.checked)"><span>${t}</span></label>`).join('');let n=state.filter(Boolean).length,p=Math.round(n/tasks.length*100);document.getElementById('progressLabel').textContent=`${n} of ${tasks.length} complete`;document.getElementById('progressPct').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%'}
+function toggleTask(i,v){let s=get('tasks-'+todayKey,[]);s[i]=v;put('tasks-'+todayKey,s);renderTasks()}
+function savePrayer(){let v=document.getElementById('prayerText').value.trim();if(!v)return alert('Write a prayer before saving.');let a=get('prayers',[]);a.unshift({date:new Date().toLocaleString(),text:v});put('prayers',a);document.getElementById('prayerText').value='';renderList('prayerList','prayers');alert('Your prayer was saved on this device.')}
+function saveJournal(){let v=document.getElementById('journalText').value.trim();if(!v)return alert('Write a reflection before saving.');let a=get('journal',[]);a.unshift({date:new Date().toLocaleString(),text:v});put('journal',a);document.getElementById('journalText').value='';renderList('journalList','journal');alert('Your journal entry was saved on this device.')}
+function saveNote(id,label){let v=document.getElementById(id).value.trim();if(!v)return alert('Write a reflection first.');let a=get('notes',[]);a.unshift({date:new Date().toLocaleString(),label,text:v});put('notes',a);document.getElementById(id).value='';alert('Reflection saved on this device.')}
+function renderList(id,key){let a=get(key,[]);document.getElementById(id).innerHTML=a.length?a.map(x=>`<div class="entry"><time>${escapeHtml(x.date)}</time><p>${escapeHtml(x.text).replace(/\n/g,'<br>')}</p></div>`).join(''):'Nothing saved yet.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const jesus=['Mark 1:16–20','Mark 2:1–12','Mark 4:35–41','Mark 10:13–16','John 15:1–11'];
+const peace=['Psalm 23','Matthew 6:25–34','Philippians 4:4–9','Isaiah 41:10','John 14:25–27','Romans 8:31–39','Psalm 121'];
+function planHTML(items,prefix){return items.map((v,i)=>`<label class="task"><input type="checkbox" ${get(prefix,[])[i]?'checked':''} onchange="togglePlan('${prefix}',${i},this.checked)"><span><strong>Day ${i+1}</strong><br><span class="muted">${v}</span></span></label>`).join('')}
+function togglePlan(k,i,v){let a=get(k,[]);a[i]=v;put(k,a);renderPlans()}
+function renderPlans(){document.getElementById('planJesus').innerHTML=planHTML(jesus,'planJesusDone');document.getElementById('planPeace').innerHTML=planHTML(peace,'planPeaceDone')}
+renderTasks();renderPlans();renderList('prayerList','prayers');renderList('journalList','journal');
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
